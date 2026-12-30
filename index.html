@@ -2,165 +2,90 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Runik</title>
-<meta name="claude:search" content="Product page for Runik, a small Windows companion app for League of Legends. It shows screenshots of champion statistics, ARAM: Mayhem grades and one-click rune loading, and explains its low memory use and what the app reads, writes and never does. Dark teal landing page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;600&display=swap">
+<title>Runik — Play with purpose</title>
+<meta name="description" content="Runik is an independent, lightweight Rust-based Windows companion for League of Legends. Review your own matches, track ranked progression, and learn from personal coaching insights. Development preview.">
+<meta name="theme-color" content="#0b0e12">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <style>
-:root{--night:#0b1213;--teal:#0f4a45;--ink:#eef5f3;--soft:#b9cbc7;--mint:#5fe3cd;--gold:#f5b942}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;color-scheme:dark;background:var(--night);color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,"Segoe UI",sans-serif;line-height:1.12;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,52px);font-weight:700}
-h2{font-size:clamp(26px,3.4vw,38px);font-weight:700}
-h3{font-size:19px;font-weight:600}
-p{margin:0;max-width:62ch;color:var(--soft)}
-a{color:var(--mint);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--mint);outline-offset:4px;border-radius:4px}
-img{display:block;width:100%;height:auto;border-radius:12px}
-.in{width:min(1240px,100% - max(10vw,32px));margin-inline:auto}
-nav{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:18px}
-nav b{font:700 22px Sora,"Segoe UI",sans-serif;margin-right:auto}
-nav a{color:var(--ink);text-decoration:none;padding-block:10px}
-nav a:hover{text-decoration:underline}
-.top{background:linear-gradient(var(--teal) 0 72%,var(--night) 72%)}
-.lead{display:grid;gap:18px;padding-block:clamp(20px,4vw,52px) clamp(28px,4vw,48px)}
-.lead p{font-size:19px;color:#d9ebe7}
-.lead .state{font-size:16px}
-.top img{box-shadow:0 24px 60px #0009}
-figure{margin:0}
-figcaption{font-size:15px;color:var(--soft);padding-top:12px}
-section{padding-block:clamp(48px,7vw,96px)}
-.show{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
-.show>div{display:grid;gap:14px}
-.show+.show{margin-top:clamp(48px,7vw,96px);grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
-.show+.show figure{order:-1}
-.runes{background:var(--teal)}
-.runes p{color:#d9ebe7}
-ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
-ol li{display:grid;gap:8px;align-content:start;border-top:3px solid var(--mint);padding-top:16px}
-ol li:last-child{border-color:var(--gold)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
-.facts ul{margin:20px 0 0;padding:0;list-style:none}
-.facts li{padding-block:13px;border-top:1px solid #ffffff24;color:var(--soft)}
-.next{padding-top:0}
-.next .facts{gap:16px clamp(32px,5vw,72px)}
-.light{padding-top:0}
-.light h2{margin-bottom:14px}
-.light .facts{row-gap:16px}
-dl{margin:0;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end}
-dt{color:var(--soft)}
-dd{margin:0;font:700 clamp(28px,3.4vw,40px)/1.2 Sora,"Segoe UI",sans-serif;color:var(--gold)}
-.note{font-size:15px;grid-column:1/-1}
-footer{border-top:1px solid #ffffff24;padding-block:32px 48px}
-footer p{font-size:15px;max-width:90ch}
-@media(max-width:800px){.show,.show+.show,.facts,ol{grid-template-columns:minmax(0,1fr)}.show+.show figure{order:0}.top{background:linear-gradient(var(--teal) 0 88%,var(--night) 88%)}}
+:root{color-scheme:dark;--bg:#0b0e12;--surface:#14191f;--text:#f3f0e8;--muted:#a9b0ba;--gold:#d9b774;--line:#2e353d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+a{color:var(--gold);text-underline-offset:4px}a:focus-visible,video:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.wrap{width:min(1180px,calc(100% - 64px));margin:auto}header{border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:28px;min-height:76px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14px}nav a:hover{color:var(--text)}
+.brand{margin-right:auto;display:flex;align-items:center;gap:12px;color:var(--text);letter-spacing:.18em;font-size:19px;font-weight:800}.brand img{width:41px;height:41px}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(48px,7.3vw,92px);font-weight:800}h2{font-size:clamp(31px,4vw,48px)}h3{font-size:21px;letter-spacing:-.02em}
+p{margin:0;color:var(--muted);max-width:68ch}section{padding:80px 0;border-bottom:1px solid var(--line)}.hero{padding:74px 0 50px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:750;display:block;margin-bottom:16px}
+.hero h1 span{color:var(--gold)}.hero .lead{font-size:clamp(19px,2vw,23px);margin:22px 0 25px;max-width:680px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 36px}.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;min-height:48px;border:1px solid var(--line);font-weight:700;border-radius:6px;color:var(--text);text-decoration:none}.button.primary{background:var(--gold);color:#15120c;border-color:var(--gold)}
+.status{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:9px}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+figure{margin:0}.product{border:1px solid #5a4b31;border-radius:10px;overflow:hidden;background:#12161b;box-shadow:0 18px 60px #0005;max-width:100%}
+figure img,video{width:100%;height:auto;display:block}figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}.hero .product{margin:0}
+.section-head{display:grid;gap:14px;max-width:770px;margin-bottom:34px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.feature{border-top:2px solid #756140;padding:24px 0 12px}.feature h3{margin-bottom:11px}.feature p{font-size:15px}
+.video{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:32px;align-items:center}video{border:1px solid var(--line);border-radius:9px;aspect-ratio:16/9;background:#000}
+.video h2{margin-bottom:16px}.list{display:grid;grid-template-columns:1fr 1fr;gap:50px}.list h3{margin-bottom:13px}ul{padding-left:18px;color:var(--muted);margin:0}li{margin-bottom:11px}
+.notice{padding:22px 24px;background:var(--surface);border-left:3px solid var(--gold);margin-top:28px}.notice strong{display:block;margin-bottom:6px}
+footer{padding:36px 0 55px}footer p{font-size:13px;max-width:105ch}.footer-top{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+@media(max-width:920px){.hero-grid,.video,.list{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.hero-grid{gap:26px}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}nav{gap:12px 18px;padding:14px 0}nav .brand{width:100%}.grid{grid-template-columns:1fr}section{padding:52px 0}.hero{padding-top:44px}.actions{margin:22px 0}.hero h1{font-size:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top">
-  <nav class="in" aria-label="Page">
-    <b>Runik</b>
-    <a href="#features">Features</a>
-    <a href="#runes">Rune loading</a>
-    <a href="#privacy">Data and privacy</a>
-  </nav>
-  <div class="in lead">
-    <h1>Champion stats and runes for League of Legends</h1>
-    <p>Runik is a small Windows app written in Rust. It shows how champions are doing in each lane, grades your options in ARAM: Mayhem, and can put a rune page into your client when you ask it to.</p>
-    <p class="state">In development, for personal and non-commercial use. There is no public download yet. The app has no ads, accounts or paid features.</p>
-  </div>
-  <figure class="in">
-    <img src="normal.jpg" width="1350" height="825" alt="Runik showing Ahri in the mid lane with runes, spells, items, matchups and skill order">
-    <figcaption>Ahri, mid lane. The interface is available in English and Turkish.</figcaption>
-  </figure>
-</header>
-
-<main>
-  <section id="features">
-    <div class="in show">
-      <div>
-        <h2>Pick from what Mayhem gives you</h2>
-        <p>In ARAM: Mayhem champion select, Runik grades the champions offered to you and the ones on the bench from S to C, next to their overall win rate.</p>
-        <p>The choice stays yours. Runik never picks, bans or locks in.</p>
-      </div>
-      <figure>
-        <img src="select.jpg" width="1350" height="825" loading="lazy" alt="Two offered champions and five bench champions, each with a letter grade">
-        <figcaption>Example champion select</figcaption>
-      </figure>
-    </div>
-    <div class="in show">
-      <div>
-        <h2>See which augments suit your champion</h2>
-        <p>Once the match starts, augments are listed by letter grade for the champion you are playing, with common item orders beside them. Augment win rates are not shown.</p>
-        <p>An optional overlay can show the item order over the game. Showing grades on augment cards needs a screen text recognition option, which is off by default.</p>
-      </div>
-      <figure>
-        <img src="augments.jpg" width="1350" height="825" loading="lazy" alt="Augments for Vladimir grouped by letter grade, with three item orders">
-        <figcaption>Example match with Vladimir</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="light">
-    <div class="in facts">
-      <div>
-        <h2>Written in Rust to stay light</h2>
-        <p>Runik runs next to a game, so low memory use is a design goal. It is a native Windows program written in Rust, with no browser engine inside.</p>
-      </div>
-      <dl>
-        <div><dt>Waiting for a match</dt><dd>about 11 MB</dd></div>
-        <div><dt>Browsing champions</dt><dd>15 to 18 MB</dd></div>
-      </dl>
-      <p class="note">Memory shown by Task Manager in our own tests on one Windows 11 PC.</p>
-    </div>
-  </section>
-
-  <section id="runes" class="runes">
-    <div class="in">
-      <h2>Runes load only when you click</h2>
-      <ol>
-        <li><h3>Choose a champion</h3><p>Runik shows a common rune page for that champion and lane.</p></li>
-        <li><h3>Click the load button</h3><p>The runes go into one page named “Runik”. If you have no free page, you choose which one to replace.</p></li>
-        <li><h3>Get your old page back</h3><p>The replaced page is saved on your computer and can be restored from Settings.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="privacy">
-    <div class="in facts">
-      <div>
-        <h2>What Runik does not do</h2>
-        <ul>
-          <li>Read or change game memory or game files</li>
-          <li>Play, pick, ban or lock in for you</li>
-          <li>Track enemy cooldowns, ultimates or timers</li>
-          <li>Collect or show other players’ names</li>
-          <li>Ask for your Riot password</li>
-        </ul>
-      </div>
-      <div>
-        <h2>Where the data comes from</h2>
-        <ul>
-          <li>Your own champion, lane and match state come from the League client and Live Client Data API on your computer.</li>
-          <li>Ranked statistics come from <a href="https://op.gg">OP.GG</a>. Requests contain a champion and lane, never your account or player name.</li>
-          <li>ARAM: Mayhem statistics come from <a href="https://github.com/czgreat/aramhex-data">aramhex-data</a>, used under CC BY-NC 4.0.</li>
-          <li>Champion, rune and item names and images come from Riot’s Data Dragon and CommunityDragon.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-  <section class="next">
-    <div class="in facts">
-      <h2>More features are on the way</h2>
-      <p>Runik is in active development. New features will be added over time, and this page will be updated as they arrive. They will keep to the same limits: no game memory access, and no playing for you.</p>
-    </div>
-  </section>
+<header><nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="#top"><img src="logo.svg" alt="" width="41" height="41">RUNIK</a>
+<a href="#features">Features</a><a href="#trailer">Trailer</a><a href="#privacy">Data &amp; privacy</a><a href="#status">Release status</a>
+</nav></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+<div><span class="eyebrow">Windows · Rust · League of Legends companion</span>
+<h1>Play with <span>purpose.</span></h1>
+<p class="lead">Understand your own performance, track your ranked journey and build better habits — in a lightweight desktop companion.</p>
+<div class="actions"><a class="button primary" href="#trailer">Watch trailer</a><a class="button" href="#features">Explore features</a></div>
+<p class="status"><span class="dot"></span>Development preview. No public download yet.</p>
+</div>
+<figure><div class="product"><img src="command-center.png" width="1536" height="1024" alt="Runik Command Center design concept with rank progression, coach goals and champion pool"></div><figcaption>Command Center design concept · illustrative player data, not an actual gameplay capture.</figcaption></figure>
+</div></section>
+<section id="features"><div class="wrap"><div class="section-head"><span class="eyebrow">The workspace</span><h2>Know what to improve.</h2><p>Features implemented in the current development source. Windows testing and Riot review are still required before distribution.</p></div>
+<div class="grid">
+<article class="feature"><h3>Command Center</h3><p>Own profile, recent matches, win rate, KDA, CS/min and a personal performance overview.</p></article>
+<article class="feature"><h3>Ranked Tracker</h3><p>Solo/Duo and Flex progression from observed rank and LP records. Missing historical LP is not invented.</p></article>
+<article class="feature"><h3>Coach &amp; Match Review</h3><p>Post-match statistics, comparable historical performance, locally calculated goals and match timeline review.</p></article>
+<article class="feature"><h3>Champion Pool</h3><p>Review your own champion results and identify patterns over time. Recommendations reflect available personal history.</p></article>
+<article class="feature"><h3>Runik Mini</h3><p>Optional compact overlay for own CS, CS/min, KDA, game time, current gold and Runik resource usage. Visibility and position are configurable.</p></article>
+<article class="feature"><h3>Optional local AI</h3><p>Experimental, separately installed Llama coaching for historical match analysis. Designed to stop before gameplay; no always-running model or hosted AI service.</p></article>
+<article class="feature"><h3>Champion &amp; Mayhem reference</h3><p>Personal-use champion, item, rune and augment reference features. Data licensing and Riot review are required before public distribution.</p></article>
+<article class="feature"><h3>Native by design</h3><p>Rust and Slint, with low RAM/CPU use as design goals. Current-build benchmark results are not yet published.</p></article>
+<article class="feature"><h3>English &amp; Turkish</h3><p>Two interface languages, local settings and a desktop-first experience.</p></article>
+</div></div></section>
+<section id="trailer"><div class="wrap video">
+<div><video controls preload="none" playsinline poster="trailer-poster.jpg" aria-label="Runik concept trailer"><source src="runik-trailer.mp4" type="video/mp4">Your browser does not support video playback. <a href="runik-trailer.mp4">Open the trailer.</a></video><figcaption>Concept trailer · sample statistics and illustrative overlay · original soundtrack.</figcaption></div>
+<div><span class="eyebrow">Product preview</span><h2>Meet Command Center.</h2><p>A look at the new visual direction, ranked tracking, coaching and Runik Mini. This is not a recording of a verified release build.</p></div>
+</div></section>
+<section id="privacy"><div class="wrap"><div class="section-head"><span class="eyebrow">Transparency</span><h2>Local-first, by design.</h2><p>Runik is an independent Windows application. No account registration, advertising or paid features in the current development version.</p></div>
+<div class="list"><div><h3>What Runik reads and stores</h3><ul>
+<li>Own profile, ranked records and match history through local League client interfaces; locally stored profile, match timeline, settings and coaching data.</li>
+<li>Live Client Data API: own stats and game state, visible champion and position information used for reference features. No identity scouting.</li>
+<li>Static game data and images from Riot Data Dragon and CommunityDragon.</li>
+<li>Champion/lane reference data from OP.GG and Mayhem data from aramhex-data (CC BY-NC 4.0); personal/non-commercial use only pending redistribution clearance.</li>
+<li>Optional model setup downloads its engine and weights; optional analysis runs on the player's PC.</li>
+</ul></div><div><h3>Optional client changes and safeguards</h3><ul>
+<li>Optional rune page, summoner spell and item set changes, only when user-triggered or explicitly enabled. Other item sets are not overwritten; replaced rune pages have a restore option.</li>
+<li>Optional recommendations overlay and screen-text recognition for Mayhem, disabled by default; these are subject to Riot review.</li>
+<li>No injection into game memory, no game-memory modification, no automatic pick/ban/lock-in and no enemy cooldown tracking.</li>
+<li>No Riot password collection, no public API key distribution, no hosted player-history database.</li>
+</ul></div></div>
+<div class="notice"><strong>Fair play and release review</strong><p>Runik is intended for personal improvement. Live features, local client access, optional automation and third-party data permissions must be reviewed before any public release. Coaching focuses on learning from your own historical games; proposed new live coaching features are not advertised as shipped.</p></div>
+</div></section>
+<section id="status"><div class="wrap"><div class="section-head"><span class="eyebrow">Development status</span><h2>Built carefully. Tested before release.</h2><p>Runik is in active development. The product registration was submitted and is awaiting review as last reported. The current concept and source are not a verified public release.</p></div><div class="grid">
+<article class="feature"><h3>Current focus</h3><p>Command Center UI, real match and overlay verification, CPU/RAM and FPS testing.</p></article>
+<article class="feature"><h3>Before beta</h3><p>Riot review, data-source permission checks, verified Windows builds and installation instructions.</p></article>
+<article class="feature"><h3>Next iteration</h3><p>More personal post-match insights and a configurable goal display, subject to review.</p></article>
+</div></div></section>
 </main>
-
-<footer>
-  <div class="in"><p>Runik is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p></div>
-</footer>
-</body>
-</html>
+<footer><div class="wrap"><div class="footer-top"><a class="brand" href="#top"><img src="logo.svg" alt="" width="41" height="41">RUNIK</a><a href="https://developer.riotgames.com/docs/lol">Riot developer policy</a></div>
+<p>Runik is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p></div></footer>
+</body></html>
